@@ -8,7 +8,11 @@ const host = process.env.TAURI_DEV_HOST;
 
 // https://vite.dev/config/
 export default defineConfig(async () => ({
-  plugins: [react(), tailwindcss()],
+  plugins: [react({
+        babel: {
+          plugins: [['babel-plugin-react-compiler', { target: '19' }]], // Add this line
+        },
+      }), tailwindcss()],
   resolve: {
     alias: {
       "@": path.resolve(__dirname, "./src"), // <--- This line is critical
@@ -20,7 +24,7 @@ export default defineConfig(async () => ({
   clearScreen: false,
   // 2. tauri expects a fixed port, fail if that port is not available
   server: {
-    port: 1420,
+    port: 3000,
     strictPort: true,
     host: host || false,
     hmr: host
