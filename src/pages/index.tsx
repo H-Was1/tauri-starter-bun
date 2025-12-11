@@ -1,7 +1,6 @@
 import { useState } from "react";
 import reactLogo from "../assets/react.svg";
 import { invoke } from "@tauri-apps/api/core";
-import { Button } from "@/components/ui/button";
 
 function App() {
   const [greetMsg, setGreetMsg] = useState("");
@@ -13,7 +12,7 @@ function App() {
   }
 
   return (
-    <main className="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-indigo-900 to-purple-800 text-white p-4 space-y-8">
+    <main className="h-screen flex flex-col items-center justify-center bg-linear-to-br from-indigo-900 to-purple-800 text-white p-4 space-y-8">
       <h1 className="text-5xl font-extrabold text-teal-300 drop-shadow-lg">
         Welcome to Tauri + React
       </h1>
